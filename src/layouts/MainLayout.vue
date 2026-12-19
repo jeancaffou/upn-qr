@@ -9,9 +9,7 @@
           UPN QR Generator
         </q-toolbar-title>
 
-        <q-space />
-
-        <q-btn flat icon="upload_file" label="Import XML" @click="pickXml" />
+        <q-btn flat icon="upload_file" :label="$q.screen.gt.xs ? 'Import XML' : undefined" :round="$q.screen.xs" aria-label="Import XML" @click="pickXml" />
 
         <q-btn
           flat
