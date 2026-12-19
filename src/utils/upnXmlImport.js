@@ -3,7 +3,7 @@
 function safeTextDecoder (encoding) {
   try {
     return new TextDecoder(encoding)
-  } catch (e) {
+  } catch {
     return null
   }
 }
@@ -15,7 +15,9 @@ export async function readXmlFileAsText (file) {
   if (dec1250) {
     try {
       return dec1250.decode(buf)
-    } catch (e) {}
+    } catch {
+      // fall back to UTF-8
+    }
   }
 
   const decUtf8 = safeTextDecoder('utf-8')

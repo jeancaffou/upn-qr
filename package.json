@@ -4,32 +4,55 @@
   "description": "Generiranje QR kode za UPN nalog",
   "productName": "UPN QR",
   "author": "jeancaffou",
+  "type": "module",
   "private": true,
   "scripts": {
     "dev": "quasar dev",
-    "build": "quasar build -m pwa"
+    "build": "quasar build -m pwa",
+    "lint": "eslint \"src/**/*.{js,vue}\" \"src-pwa/**/*.js\"",
+    "postinstall": "quasar prepare"
   },
   "dependencies": {
-    "@nuintun/qrcode": "^3.3.0",
-    "@quasar/extras": "^1.0.0",
-    "quasar": "^2.6.0",
-    "vue": "^3.0.0",
-    "vue-router": "^4.0.0"
+    "@nuintun/qrcode": "^3.4.0",
+    "@quasar/extras": "^2.1.0",
+    "quasar": "^2.36.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
   },
   "devDependencies": {
-    "@quasar/app-vite": "^1.0.0",
-    "autoprefixer": "^10.4.2",
-    "eslint": "^8.10.0",
-    "eslint-config-standard": "^17.0.0",
-    "eslint-plugin-import": "^2.19.1",
-    "eslint-plugin-n": "^15.0.0",
-    "eslint-plugin-promise": "^6.0.0",
-    "eslint-plugin-vue": "^9.0.0",
-    "postcss": "^8.4.14"
+    "@eslint/js": "^10.0.1",
+    "@quasar/app-vite": "^3.10.4",
+    "autoprefixer": "^10.7.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "globals": "^17.15.0",
+    "postcss": "^8.5.35",
+    "vue-eslint-parser": "^10.5.1",
+    "workbox-build": "^7.4.1",
+    "workbox-core": "^7.4.1",
+    "workbox-expiration": "^7.4.1",
+    "workbox-precaching": "^7.4.1",
+    "workbox-routing": "^7.4.1",
+    "workbox-strategies": "^7.4.1"
+  },
+  "overrides": {
+    "workbox-build": {
+      ".": "$workbox-build",
+      "glob": "^14.0.6"
+    }
   },
   "engines": {
-    "node": "^18 || ^16 || ^14.19",
-    "npm": ">= 6.13.4",
-    "yarn": ">= 1.21.1"
-  }
+    "node": ">=22.22.0",
+    "npm": ">=10"
+  },
+  "browserslist": [
+    "last 4 Chrome versions",
+    "last 4 Firefox versions",
+    "last 4 Edge versions",
+    "last 4 Safari versions",
+    "last 4 Android versions",
+    "last 4 ChromeAndroid versions",
+    "last 4 FirefoxAndroid versions",
+    "last 4 iOS versions"
+  ]
 }

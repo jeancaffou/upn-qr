@@ -2,9 +2,9 @@
 const routes = [
   {
     path: '/',
-    component: () => import('layouts/MainLayout.vue'),
+    component: () => import('@/layouts/MainLayout.vue'),
     children: [
-      { path: '', name: 'qr', component: () => import('pages/IndexPage.vue') }
+      { path: '', name: 'qr', component: () => import('@/pages/IndexPage.vue') }
     ]
   },
 
@@ -12,7 +12,7 @@ const routes = [
   // but you can also remove it
   {
     path: '/:catchAll(.*)*',
-    component: () => import('pages/ErrorNotFound.vue')
+    component: () => import('@/pages/ErrorNotFound.vue')
   }
 ]
 

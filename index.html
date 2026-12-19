@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <% if (ctx.mode.pwa) { %><meta name="pwa-release" content="pwa-release-<%= pwaBuildId %>"><% } %>
     <title><%= productName %></title>
 
     <meta charset="iso-8859-2">

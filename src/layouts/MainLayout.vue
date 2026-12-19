@@ -14,7 +14,7 @@
         <q-btn
           flat
           round
-          icon="fab fa-github"
+          :icon="fabGithub"
           aria-label="GitHub"
           @click="openGithub"
         />
@@ -36,9 +36,13 @@
 </template>
 
 <script>
-import { readXmlFileAsText, parseUpnFromPainXml } from 'src/utils/upnXmlImport'
+import { fabGithub } from '@quasar/extras/fontawesome-v7'
+import { readXmlFileAsText, parseUpnFromPainXml } from '@/utils/upnXmlImport'
 
 export default {
+  created () {
+    this.fabGithub = fabGithub
+  },
   methods: {
     openGithub () {
       window.open('https://github.com/jeancaffou/upn-qr', '_blank', 'noopener')
@@ -63,7 +67,9 @@ export default {
         let current = {}
         try {
           current = JSON.parse(decodeURIComponent(localStorage.getItem('upn')))
-        } catch (err) {}
+        } catch {
+          // no saved form yet
+        }
 
         const upn = {
           ...current,

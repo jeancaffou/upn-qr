@@ -1,0 +1,7 @@
+{
+  "name": "quasar-pwa-app",
+  "version": "1.0.0",
+  "description": "Quasar PWA Folder",
+  "private": true,
+  "type": "module"
+}

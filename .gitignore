@@ -27,3 +27,7 @@ yarn-error.log*
 *.ntvs*
 *.njsproj
 *.sln
+
+# PWA
+/src-pwa/node_modules
+/src-pwa/package-lock.json
